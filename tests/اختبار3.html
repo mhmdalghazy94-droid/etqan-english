@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>اختبار اللغة الإنجليزية — الحروف I إلى L</title>
+<style>
+:root{--ink:#17243a;--blue:#087f9c;--gold:#f2b544;--paper:#fff;--muted:#657286;--line:#dbe3eb}
+*{box-sizing:border-box}
+body{margin:0;background:#eaf0f5;color:var(--ink);font-family:Tahoma,Arial,sans-serif;line-height:1.65}
+.sheet{width:210mm;min-height:297mm;margin:18px auto;padding:14mm 15mm;background:var(--paper);box-shadow:0 5px 24px #24364b22}
+header{border-bottom:3px solid var(--blue);padding-bottom:12px;margin-bottom:18px}
+h1{font-size:24px;margin:0;color:#075d75}
+.subtitle{color:var(--muted);margin:4px 0 0}
+.meta{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-top:15px}
+.name-field label{display:block;font-weight:bold;font-size:13px}
+.name-field input{width:100%;border:0;border-bottom:1.5px solid #8292a5;padding:7px 3px;font:inherit;outline:none}
+.instructions{background:#eef8fa;border-right:4px solid var(--blue);padding:10px 13px;margin:16px 0}
+.section-title{font-size:18px;color:#075d75;border-bottom:1px solid var(--line);padding-bottom:5px;margin:22px 0 12px}
+.question{border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin:9px 0;break-inside:avoid}
+.qimage{display:grid;place-items:center;width:190px;height:125px;border-radius:8px;border:1px solid var(--line);margin:9px 28px 4px 0;background:linear-gradient(145deg,#f3fbfc,#e8f1f5);font-size:70px;line-height:1}
+.qhead{display:flex;gap:8px;align-items:flex-start;font-weight:bold}
+.qnum{color:var(--blue);min-width:25px}
+.options{display:grid;grid-template-columns:1fr 1fr;gap:5px 14px;margin:8px 0 0 28px}
+.options label{display:flex;gap:7px;align-items:center;font-size:14px;cursor:pointer}
+input[type=radio]{accent-color:var(--blue);width:16px;height:16px}
+.tf{display:flex;gap:22px;margin:8px 0 0 28px}
+.tf label{display:flex;gap:6px;align-items:center;cursor:pointer}
+.actions{text-align:center;margin:24px 0}
+button{border:0;border-radius:8px;padding:12px 25px;font:bold 16px Tahoma;cursor:pointer}
+.finish{background:var(--blue);color:white}
+.secondary{background:#e8eef3;color:var(--ink);margin:5px}
+button:hover{filter:brightness(.96)}
+button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+#result{display:none}
+.result-card{border:2px solid var(--blue);border-radius:12px;padding:18px;text-align:center;margin:18px 0}
+.score{font-size:34px;color:#087f9c;font-weight:bold}
+.review-item{border:1px solid var(--line);border-right:5px solid #a7b4c2;border-radius:7px;padding:10px;margin:8px 0;break-inside:avoid}
+.review-item.correct{border-right-color:#23965a}
+.review-item.wrong{border-right-color:#d34d4d}
+.answer-correct{color:#16804a;font-weight:bold}
+.answer-wrong{color:#bd3434;font-weight:bold}
+.small{font-size:13px;color:var(--muted)}
+footer{border-top:1px solid var(--line);margin-top:25px;padding-top:8px;text-align:center;color:var(--muted);font-size:12px}
+footer a{color:var(--blue-dark,#075d75)}
+@page{size:A4;margin:0}
+@media print{
+ body{background:white}
+ .sheet{width:210mm;min-height:297mm;margin:0;box-shadow:none;padding:12mm 14mm}
+ .actions,.no-print{display:none!important}
+ .question{padding:7px 9px;margin:6px 0}
+ .qimage{width:145px;height:95px;font-size:54px}
+ .section-title{margin:14px 0 8px}
+ #result{display:none!important}
+}
+@media(max-width:800px){.sheet{width:100%;margin:0;padding:18px}.meta{grid-template-columns:1fr}.options{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main class="sheet" id="exam">
+<header>
+  <h1>اختبار اللغة الإنجليزية — English Vocabulary</h1>
+  <p class="subtitle">الحروف I – J – K – L | 40 سؤالًا | الدرجة من 40</p>
+  <div class="meta">
+    <div class="name-field"><label for="first">الاسم الأول</label><input id="first" autocomplete="given-name" placeholder="اكتب الاسم"></div>
+    <div class="name-field"><label for="father">اسم الأب</label><input id="father" placeholder="اكتب اسم الأب"></div>
+    <div class="name-field"><label for="family">اسم العائلة</label><input id="family" placeholder="اكتب اسم العائلة"></div>
+  </div>
+</header>
+<div class="instructions">
+  <strong>تعليمات الاختبار:</strong> أجب عن جميع الأسئلة. الرسوم التوضيحية أصلية ومضمّنة في الصفحة. اختر إجابة واحدة في القسم الأول، وحدد (صح) أو (خطأ) في القسم الثاني. لكل سؤال درجة واحدة.
+</div>
+<h2 class="section-title">القسم الأول: اختر الإجابة الصحيحة (20 سؤالًا)</h2>
+<div id="mcq"></div>
+<h2 class="section-title">القسم الثاني: صح أم خطأ (20 سؤالًا)</h2>
+<div id="tf"></div>
+<div class="actions">
+  <button class="finish" id="finish">إنهاء الاختبار وعرض النتيجة</button>
+  <p class="small">تأكد من كتابة الاسم والإجابة عن الأسئلة قبل الإنهاء.</p>
+</div>
+<footer><a href="../index.html">العودة إلى قائمة الاختبارات</a></footer>
+</main>
+
+<section class="sheet" id="result">
+  <header><h1>نتيجة الاختبار</h1><p class="subtitle">تم تصحيح إجاباتك تلقائيًا.</p></header>
+  <div class="result-card">
+    <div>اسم الطالب</div><h2 id="studentName">—</h2>
+    <div>الدرجة النهائية</div><div class="score" id="score">0 / 40</div>
+    <div id="percent"></div>
+    <p id="feedback"></p>
+  </div>
+  <div class="actions no-print">
+    <button class="finish" id="toggleReview">مراجعة الإجابات</button>
+    <button class="secondary" onclick="window.print()">طباعة النتيجة</button>
+    <button class="secondary" onclick="location.reload()">إعادة الاختبار</button>
+    <a class="secondary" href="../index.html">العودة للرئيسية</a>
+  </div>
+  <div id="review" style="display:none">
+    <h2 class="section-title">مراجعة الاختبار</h2>
+    <p class="small">تظهر إجابتك، والإجابة الصحيحة، وحالة كل سؤال.</p>
+    <div id="reviewList"></div>
+  </div>
+  <footer>نهاية الاختبار</footer>
+</section>
+
+<script>
+const items=[
+  {word:"ice cream",meaning:"آيس كريم",icon:"🍦"},
+  {word:"island",meaning:"جزيرة",icon:"🏝️"},
+  {word:"insect",meaning:"حشرة",icon:"🐞"},
+  {word:"igloo",meaning:"كوخ جليدي",icon:"🛖"},
+  {word:"invitation",meaning:"دعوة",icon:"💌"},
+  {word:"jacket",meaning:"سترة",icon:"🧥"},
+  {word:"jam",meaning:"مربى",icon:"🍓"},
+  {word:"jar",meaning:"مرطبان",icon:"🫙"},
+  {word:"jeans",meaning:"بنطال جينز",icon:"👖"},
+  {word:"jellyfish",meaning:"قنديل البحر",icon:"🪼"},
+  {word:"key",meaning:"مفتاح",icon:"🔑"},
+  {word:"kite",meaning:"طائرة ورقية",icon:"🪁"},
+  {word:"kitten",meaning:"هريرة",icon:"🐈"},
+  {word:"king",meaning:"ملك",icon:"👑"},
+  {word:"kangaroo",meaning:"كنغر",icon:"🦘"},
+  {word:"lamp",meaning:"مصباح",icon:"💡"},
+  {word:"ladder",meaning:"سلّم",icon:"🪜"},
+  {word:"leaf",meaning:"ورقة شجر",icon:"🍃"},
+  {word:"lemon",meaning:"ليمون",icon:"🍋"},
+  {word:"lion",meaning:"أسد",icon:"🦁"}
+];
+const mcq=[
+  {i:0,opts:["island","ice cream","igloo","insect"],a:1},
+  {i:1,opts:["invitation","insect","island","jacket"],a:2},
+  {i:2,opts:["insect","invitation","jellyfish","kangaroo"],a:0},
+  {i:3,opts:["igloo","lamp","jacket","jar"],a:0},
+  {i:4,opts:["jam","invitation","key","lamp"],a:1},
+  {i:5,opts:["jacket","jeans","king","leaf"],a:0},
+  {i:6,opts:["jar","lemon","jam","jellyfish"],a:2},
+  {i:7,opts:["jellyfish","kite","jar","island"],a:2},
+  {i:8,opts:["jeans","jacket","igloo","lamp"],a:0},
+  {i:9,opts:["kangaroo","jellyfish","insect","kitten"],a:1},
+  {i:10,opts:["key","kite","king","lemon"],a:0},
+  {i:11,opts:["kitten","kite","key","leaf"],a:1},
+  {i:12,opts:["kitten","king","kangaroo","lion"],a:0},
+  {i:13,opts:["lamp","king","key","jacket"],a:1},
+  {i:14,opts:["kangaroo","kitten","island","igloo"],a:0},
+  {i:15,opts:["leaf","lion","lamp","lemon"],a:2},
+  {i:16,opts:["ladder","lamp","leaf","jacket"],a:0},
+  {i:17,opts:["lemon","leaf","lamp","igloo"],a:1},
+  {i:18,opts:["lion","lemon","jellyfish","jam"],a:1},
+  {i:19,opts:["insect","lion","king","kangaroo"],a:1}
+];
+const tf=[
+  {i:0,word:"ice cream",a:true},
+  {i:1,word:"igloo",a:false},
+  {i:2,word:"insect",a:true},
+  {i:3,word:"jar",a:false},
+  {i:4,word:"invitation",a:true},
+  {i:5,word:"jeans",a:false},
+  {i:6,word:"jam",a:true},
+  {i:7,word:"key",a:false},
+  {i:8,word:"jeans",a:true},
+  {i:9,word:"kangaroo",a:false},
+  {i:10,word:"key",a:true},
+  {i:11,word:"kitten",a:false},
+  {i:12,word:"kitten",a:true},
+  {i:13,word:"kite",a:false},
+  {i:14,word:"kangaroo",a:true},
+  {i:15,word:"leaf",a:false},
+  {i:16,word:"ladder",a:true},
+  {i:17,word:"lemon",a:false},
+  {i:18,word:"lemon",a:true},
+  {i:19,word:"jacket",a:false}
+];
+
+function questionImage(i){
+  return `<div class="qimage" role="img" aria-label="رسم توضيحي">${items[i].icon}</div>`;
+}
+function render(){
+  document.getElementById("mcq").innerHTML=mcq.map((x,i)=>`<article class="question"><div class="qhead"><span class="qnum">${i+1}.</span><span>اختر الكلمة الإنجليزية التي تعبّر عن الصورة.</span></div>${questionImage(x.i)}<div class="options">${x.opts.map((v,j)=>`<label><input type="radio" name="m${i}" value="${j}"><span>${["أ","ب","ج","د"][j]}. ${v}</span></label>`).join("")}</div></article>`).join("");
+  document.getElementById("tf").innerHTML=tf.map((x,i)=>`<article class="question"><div class="qhead"><span class="qnum">${i+21}.</span><span>الكلمة المكتوبة تطابق الصورة: <b>${x.word}</b></span></div>${questionImage(x.i)}<div class="tf"><label><input type="radio" name="t${i}" value="true"> صح</label><label><input type="radio" name="t${i}" value="false"> خطأ</label></div></article>`).join("");
+}
+function chosen(name){
+  const el=document.querySelector(`input[name="${name}"]:checked`);
+  return el?el.value:null;
+}
+function getName(){
+  return ["first","father","family"].map(id=>document.getElementById(id).value.trim()).filter(Boolean).join(" ");
+}
+function finish(){
+  const name=getName();
+  if(!name){alert("يرجى كتابة الاسم أولًا.");document.getElementById("first").focus();return}
+  const unanswered=[];
+  mcq.forEach((_,i)=>{if(chosen("m"+i)===null)unanswered.push(i+1)});
+  tf.forEach((_,i)=>{if(chosen("t"+i)===null)unanswered.push(i+21)});
+  if(unanswered.length&&!confirm(`لم تجب عن ${unanswered.length} سؤالًا. ستُحسب بلا درجة. هل تريد إنهاء الاختبار؟`))return;
+  let score=0,review=[];
+  mcq.forEach((x,i)=>{
+    const value=chosen("m"+i),ok=value!==null&&Number(value)===x.a;
+    if(ok)score++;
+    review.push({n:i+1,i:x.i,q:"اختر الكلمة الإنجليزية التي تعبّر عن الصورة.",chosen:value===null?"لم تتم الإجابة":x.opts[Number(value)],correct:x.opts[x.a],ok});
+  });
+  tf.forEach((x,i)=>{
+    const value=chosen("t"+i),ok=value!==null&&(value==="true")===x.a;
+    if(ok)score++;
+    review.push({n:i+21,i:x.i,q:`الكلمة المكتوبة تطابق الصورة: <b>${x.word}</b>`,chosen:value===null?"لم تتم الإجابة":(value==="true"?"صح":"خطأ"),correct:x.a?"صح":"خطأ",ok});
+  });
+  document.getElementById("studentName").textContent=name;
+  document.getElementById("score").textContent=`${score} / 40`;
+  document.getElementById("percent").textContent=`النسبة المئوية: ${score*2.5}%`;
+  document.getElementById("feedback").textContent=score>=36?"ممتاز! أداء رائع.":score>=30?"جيد جدًا، واصل المراجعة.":score>=20?"أداء جيد، تابع التدريب.":"راجع مفردات الحروف I إلى L وحاول مرة أخرى.";
+  document.getElementById("reviewList").innerHTML=review.map(x=>`<div class="review-item ${x.ok?"correct":"wrong"}"><b>السؤال ${x.n}:</b> ${x.q}${questionImage(x.i)}<div>إجابتك: <span class="${x.ok?"answer-correct":"answer-wrong"}">${x.chosen}</span></div><div>الإجابة الصحيحة: <span class="answer-correct">${x.correct}</span></div><div>${x.ok?"✓ إجابة صحيحة":"✗ إجابة غير صحيحة"}</div></div>`).join("");
+  document.getElementById("exam").style.display="none";
+  document.getElementById("result").style.display="block";
+  window.scrollTo(0,0);
+}
+render();
+document.getElementById("finish").addEventListener("click",finish);
+document.getElementById("toggleReview").addEventListener("click",()=>{
+  const review=document.getElementById("review"),button=document.getElementById("toggleReview");
+  review.style.display=review.style.display==="none"?"block":"none";
+  button.textContent=review.style.display==="none"?"مراجعة الإجابات":"إخفاء المراجعة";
+});
+</script>
+</body>
+</html>
